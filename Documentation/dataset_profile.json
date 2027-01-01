@@ -1,0 +1,16 @@
+{
+  "rows": 51290,
+  "sales": 12642501.90988,
+  "profit": 1467457.2912799998,
+  "orders": 25728,
+  "customers": 17415,
+  "quantity": 178312,
+  "aov": 491.39077696983827,
+  "margin": 0.11607332960995603,
+  "returned_orders": 1079,
+  "return_rate": 0.04193874378109453,
+  "date_min": "2012-01-01",
+  "date_max": "2015-12-31",
+  "duplicates": 0,
+  "missing_postal": 41296
+}
