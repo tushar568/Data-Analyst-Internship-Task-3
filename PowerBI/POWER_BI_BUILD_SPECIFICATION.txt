@@ -1,0 +1,40 @@
+POWER QUERY / DATA MODEL SETUP
+
+1. Home > Get data > Excel workbook. Select Original_Global_Superstore_2016.xlsx.
+2. Select Orders, Returns and People. Choose Transform Data.
+3. In Orders, set Order Date and Ship Date to Date; Sales, Profit, Shipping Cost to Decimal Number; Quantity to Whole Number; Discount to Decimal Number.
+4. Trim/Clean text columns (Order ID, Customer ID, Region, Market, Category, Sub-Category, Ship Mode, Segment, Order Priority).
+5. Do NOT remove all rows with blank Postal Code. This is expected for many non-US records.
+6. Close & Apply.
+
+Model relationships:
+- Calendar[Date] (one) -> Orders[Order Date] (many), active, single direction.
+- Do not join Returns directly to Orders using Order ID: Orders contains multiple product rows per order and Returns has order-level records. Keep Returns as a separate table for returned-order count; use DAX measures that count distinct returned IDs. For visuals that need returned/non-returned comparison by order, create a distinct Order dimension in Power Query and relate it one-to-many to both Orders and Returns.
+- People is a region-to-manager lookup. Use it only after checking Region uniqueness; if multiple people share a region, do not create a one-to-many relationship from People[Region]. Instead use a distinct Region dimension.
+
+Recommended report pages:
+PAGE 1 — EXECUTIVE OVERVIEW
+Cards: Total Sales, Total Profit, Total Orders, Profit Margin %.
+Line chart: Calendar[Year-Month] vs Total Sales (sort Year-Month chronologically).
+Clustered bar: Region vs Total Sales and Total Profit.
+Donut: Segment share of Total Sales.
+Slicers: Year, Region, Market, Category.
+
+PAGE 2 — PRODUCT PERFORMANCE
+Bar: Category and Sub-Category vs Total Sales.
+Bar: Top 10 Product Name by Total Sales (visual filter Top N = 10).
+Scatter: Sales vs Profit by Product Name (size = Quantity; optional).
+Matrix: Category > Sub-Category with Sales, Profit, Profit Margin %.
+Slicers: Category, Segment, Market.
+
+PAGE 3 — REGIONAL & RETURNS
+Bar: Region vs Sales and Profit.
+Bar: Market vs Sales.
+Cards: Returned Orders and Return Rate %.
+Table: Country, Region, Sales, Profit.
+Slicers: Year, Market, Ship Mode, Order Priority.
+
+Theme:
+Canvas #F4F7FB; navy #14213D; blue #2563EB; teal #14B8A6; text #1F2937.
+Use consistent titles, data labels where useful, and avoid 3D charts.
+Save the final report as Global_Superstore_DataX_Labs.pbix.
